@@ -86,7 +86,7 @@ final class LanguageDataAPIClient {
             throw NetworkError.invalidURL
         }
 
-        var request = URLRequest(url: url)
+        let request = URLRequest(url: url)
         let (data, response) = try await session.data(for: request)
 
         // Validate response.

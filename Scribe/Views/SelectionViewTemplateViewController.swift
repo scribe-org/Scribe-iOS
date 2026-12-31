@@ -77,7 +77,7 @@ extension SelectionViewTemplateViewController {
     override func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
         let cell = tableView.cellForRow(at: indexPath) as! RadioTableViewCell
         let oldLang = userDefaults.string(forKey: langCode + "TranslateLanguage") ?? "en"
-        let newLang = cell.selectedLang ?? "en"
+        let newLang = cell.selectedLang
 
         if let selectedIndexPath = tableView.indexPathForSelectedRow {
             tableView.deselectRow(at: selectedIndexPath, animated: true)
