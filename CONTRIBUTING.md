@@ -117,7 +117,7 @@ Scribe-iOS is developed using the [Swift](https://developer.apple.com/swift/) co
 > </details>
 
 > [!NOTE]
-> Cloning this repository with `--recurse-submodules` also clones a copy of [Scribe-i18n](https://github.com/scribe-org/Scribe-i18n) where the texts for Scribe projects are localized. When pulling changes from `main`, you should also run the following command: `git submodule update --init --recursive` to get the copy of the localization files currently on main (you can also run [update_project_and_submodule.sh](./update_project_and_submodule.sh)). To get the most up to date version of Scribe-i18n, change to its directory in `Scribe/i18n` and run `git pull origin main`.
+> Cloning this repository with `--recurse-submodules` also clones a copy of [Scribe-i18n](https://github.com/scribe-org/Scribe-i18n) where the texts for Scribe projects are localized. When pulling changes from `main`, you should also run the following command: `git submodule update --init --recursive` to get the copy of the localization files currently on main (you can also run [update_project_and_submodules.sh](./update_project_and_submodules.sh)). To get the most up to date version of Scribe-i18n, change to its directory in `Scribe/i18n` and run `git pull origin main`.
 
 ```bash
 # Clone your fork of the repo into the current directory (including submodules).
@@ -343,7 +343,7 @@ Scribe does not accept direct edits to the grammar files as they are sourced fro
 
 Being an app that focusses on language learning, localization plays a big part in what Scribe will eventually be. Those interested are more than welcome to join the team at [scribe-org/Scribe-i18n](https://github.com/scribe-org/Scribe-i18n) where we work on localizing all Scribe applications via [Weblate](https://weblate.org/).
 
-Please run the [update_i18n_keys.sh](https://github.com/scribe-org/Scribe-iOS/blob/main/update_i18n_keys.sh) script to load in the most recent version of the [Scribe-i18n](https://github.com/scribe-org/Scribe-i18n) app texts into Scribe-iOS.
+Please run the [update_to_latest_scribe_i18n.sh](https://github.com/scribe-org/Scribe-iOS/blob/main/update_to_latest_scribe_i18n.sh) script to load in the most recent version of the [Scribe-i18n](https://github.com/scribe-org/Scribe-i18n) app texts into Scribe-iOS.
 
 ### Progress
 
