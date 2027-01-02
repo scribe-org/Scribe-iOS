@@ -12,8 +12,10 @@ enum CheckDataState {
 
 struct CheckDataSpinner: View {
     @Binding var state: CheckDataState
+    var onCheckForUpdates: () async -> Void
     @State private var rotation: Double = 0
     @State private var spinnerTimer: Timer?
+    @State private var checkTask: Task<Void, Never>?
 
     var body: some View {
         ZStack {
@@ -66,19 +68,27 @@ struct CheckDataSpinner: View {
             }
         }
         .animation(.easeInOut(duration: 0.2), value: state == .idle)
+        .onDisappear {
+            checkTask?.cancel()
+            checkTask = nil
+            stopRotation()
+        }
     }
 
     private func startChecking() {
+        checkTask?.cancel()
         withAnimation { state = .checking }
-        // Simulate a check completing after 2 seconds.
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-            guard state == .checking else { return }
+        checkTask = Task {
+            await onCheckForUpdates()
+            guard !Task.isCancelled else { return }
             stopRotation()
             withAnimation { state = .checked }
         }
     }
 
     private func cancelChecking() {
+        checkTask?.cancel()
+        checkTask = nil
         stopRotation()
         withAnimation { state = .idle }
     }
@@ -111,7 +121,7 @@ struct UpdateDataCardView: View {
     }
 
     var languages: [Section]
-    var onInitializeStates: () -> Void
+    var onCheckForUpdates: () async -> Void
     private let title = NSLocalizedString(
         "i18n.app.download.menu_ui.update_data",
         value: "Update data",
@@ -145,7 +155,10 @@ struct UpdateDataCardView: View {
 
                         Spacer()
 
-                        CheckDataSpinner(state: $checkState)
+                        CheckDataSpinner(
+                            state: $checkState,
+                            onCheckForUpdates: onCheckForUpdates
+                        )
                     }
                     Divider()
                 }
@@ -418,11 +431,33 @@ struct DownloadDataScreen: View {
         stateManager.initializeStates(languages: languageKeys)
     }
 
+    /// Checks all downloaded languages against Scribe-Server for newer data.
+    private func checkForLanguageUpdates() async {
+        let downloadedLanguages = stateManager.downloadStates.compactMap { language, state in
+            state == .updated || state == .update ? language : nil
+        }
+
+        for language in downloadedLanguages {
+            guard !Task.isCancelled else { return }
+            do {
+                let hasUpdate = try await LanguageDataService.shared.checkForUpdates(
+                    language: language
+                )
+                if !Task.isCancelled {
+                    stateManager.downloadStates[language] = hasUpdate ? .update : .updated
+                }
+            } catch {
+                print("Error checking updates for \(language): \(error.localizedDescription)")
+            }
+        }
+    }
+
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
                 UpdateDataCardView(
-                    languages: languages, onInitializeStates: initializeLanguageStates
+                    languages: languages,
+                    onCheckForUpdates: checkForLanguageUpdates
                 )
                 LanguageListView(
                     onNavigateToTranslationSource: onNavigateToTranslationSource,
@@ -439,8 +474,9 @@ struct DownloadDataScreen: View {
         .onReceive(
             NotificationCenter.default.publisher(for: UIApplication.willEnterForegroundNotification)
         ) { _ in
-            // Refresh when returning from Settings.
+            // Refresh installed keyboards and download states when returning from Settings.
             languages = SettingsTableData.getInstalledKeyboardsSections()
+            initializeLanguageStates()
         }
     }
 }
