@@ -128,6 +128,7 @@
 		5A68DA432CDE7B7A00897FAD /* SelectionViewTemplateViewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A68DA3F2CDE7B7900897FAD /* SelectionViewTemplateViewController.swift */; };
 		5A8FFB6B2C5A9D9C00F4B571 /* English.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = D1AFDF3D29CA66D00033BF27 /* English.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		693150472C881DCE005F99E8 /* BaseTableViewControllerTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 693150462C881DCE005F99E8 /* BaseTableViewControllerTest.swift */; };
+		A7B1C2D32F900001001A2B3C /* LanguageDataServiceTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A7B1C2D32F900002001A2B3C /* LanguageDataServiceTest.swift */; };
 		69B81EBC2BFB8C77008CAB85 /* TipCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69B81EBB2BFB8C77008CAB85 /* TipCardView.swift */; };
 		84AF4D882C3575EA009AE0D2 /* UIDeviceExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AF4D872C3575EA009AE0D2 /* UIDeviceExtensions.swift */; };
 		A4C829A12F8400800015D657 /* ConjugateTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = F725CAE42F6A782500A8C950 /* ConjugateTab.swift */; };
@@ -1053,6 +1054,7 @@
 		5A68DA3E2CDE7B7900897FAD /* RadioTableViewCell.xib */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = file.xib; path = RadioTableViewCell.xib; sourceTree = "<group>"; };
 		5A68DA3F2CDE7B7900897FAD /* SelectionViewTemplateViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = SelectionViewTemplateViewController.swift; sourceTree = "<group>"; };
 		693150462C881DCE005F99E8 /* BaseTableViewControllerTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BaseTableViewControllerTest.swift; sourceTree = "<group>"; };
+		A7B1C2D32F900002001A2B3C /* LanguageDataServiceTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LanguageDataServiceTest.swift; sourceTree = "<group>"; };
 		69B81EBB2BFB8C77008CAB85 /* TipCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TipCardView.swift; sourceTree = "<group>"; };
 		84AF4D872C3575EA009AE0D2 /* UIDeviceExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIDeviceExtensions.swift; sourceTree = "<group>"; };
 		CE1378C228F5D7AC00E1CBC2 /* ScribeColor.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = ScribeColor.swift; sourceTree = "<group>"; };
@@ -1773,8 +1775,17 @@
 			children = (
 				693150442C881DAB005F99E8 /* Scribe */,
 				D13E0DD02C86531C007F00AF /* Keyboards */,
+				A7B1C2D32F900003001A2B3C /* Services */,
 			);
 			path = Tests;
+			sourceTree = "<group>";
+		};
+		A7B1C2D32F900003001A2B3C /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A7B1C2D32F900002001A2B3C /* LanguageDataServiceTest.swift */,
+			);
+			path = Services;
 			sourceTree = "<group>";
 		};
 		D13E0DD02C86531C007F00AF /* Keyboards */ = {
@@ -3131,6 +3142,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				693150472C881DCE005F99E8 /* BaseTableViewControllerTest.swift in Sources */,
+				A7B1C2D32F900001001A2B3C /* LanguageDataServiceTest.swift in Sources */,
 				1900C00E2C88BF980017A874 /* TestKeyboardStyling.swift in Sources */,
 				D13E0DC92C86530E007F00AF /* TestExtensions.swift in Sources */,
 			);
